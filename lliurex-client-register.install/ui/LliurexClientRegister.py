@@ -295,7 +295,7 @@ class LliurexClientRegister(QObject):
 	def applyChanges(self):
 
 		self.showSettingsMessage={"show":False,"msgCode":"","type":""}
-		self.showPopUp={"show":True."msgCode":SAVE_DATA_MSG}
+		self.showPopUp={"show":True,"msgCode":LliurexClientRegister.SAVE_DATA_MSG}
 		self.showChangesDialog=False
 		self.updateInfoT=UpdateInfo(self.n4dMan,self.currentClientCart+1)
 		self.updateInfoT.start()
@@ -321,7 +321,7 @@ class LliurexClientRegister(QObject):
 	@Slot()
 	def cancelChanges(self):
 
-		self.showPopUp={"show":True."msgCode":RESTORE_DATA_MSG}
+		self.showPopUp={"show":True,"msgCode":LliurexClientRegister.RESTORE_DATA_MSG}
 		self.showChangesDialog=False
 		self.showSettingsMessage={"show":False,"msgCode":"","type":""}
 		self._initForm()
@@ -333,7 +333,7 @@ class LliurexClientRegister(QObject):
 		self._loadVars()
 		self.changeInRegistration=False
 		self.hasSettingsChanges=False
-		self.showPopUp={"show":False."msgCode":""}
+		self.showPopUp={"show":False,"msgCode":""}
 		self.closeGui=True
 
 	#def _initForm
