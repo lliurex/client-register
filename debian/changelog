@@ -1,3 +1,10 @@
+client-register (1.0.15) noble; urgency=medium
+
+  * Refactorized code to improve perfomance and facilitate future maintenance
+  * Changed cli to use argparse instead python3-clint
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Mon, 24 Aug 2026 12:53:05 +0200
+
 client-register (1.0.14) noble; urgency=medium
 
   * Added missing timeout for unattended mode

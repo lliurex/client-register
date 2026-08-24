@@ -10,7 +10,7 @@ Vcs-Git: https://github.com/lliurex/client-register
 
 Package: lliurex-client-register
 Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, python3, n4d-lliurex-client-register, n4d-qt-agent, python3-n4d-client,pyside6-tools, python3-pyside6.qtqml, python3-pyside6.qtquick, python3-pyside6.qtgui, python3-pyside6.qtwidgets, python3-pyside6.qtquickwidgets
+Depends: ${shlibs:Depends}, ${misc:Depends}, python3, n4d-lliurex-client-register (>= 1.0.15) , n4d-qt-agent, python3-n4d-client,pyside6-tools, python3-pyside6.qtqml, python3-pyside6.qtquick, python3-pyside6.qtgui, python3-pyside6.qtwidgets, python3-pyside6.qtquickwidgets
 Recommends:lliurex-client-register-cli
 Description: App to manage cart assigned to the laptop
  This package provides a gui to manage the cart assigned to laptop
@@ -23,7 +23,7 @@ Description: Plugin to manage configuration of laptop cart
 
 Package: lliurex-client-register-cli
 Architecture: amd64
-Depends: ${shlibs:Depends},python3,n4d-lliurex-client-register,python3-n4d-client, python3-clint
+Depends: ${shlibs:Depends},python3,n4d-lliurex-client-register (>= 1.0.15), python3-n4d-client
 Description: CLI to manage cart assigned to the laptop
  This package provides a cli to manage the cart assigned to laptop
 
