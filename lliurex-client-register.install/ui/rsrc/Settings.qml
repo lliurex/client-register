@@ -111,6 +111,24 @@ Rectangle{
         id:settingsChangesDialog
         dialogVisible:clientRegisterBridge.showChangesDialog
         dialogMsg:i18nd("lliurex-client-register","The are pending changes to apply.\nDo you want apply the changes or discard them?")
+        btnDiscardText:i18nd("lliurex-client-register","Discard")
+        btnDiscardIcon:"delete"
+        btnCancelText:i18nd("lliurex-client-register","Cancel")
+        btnCancelIcon:"dialog-cancel"
+
+        Connections{
+            target:settingsChangesDialog
+            function onDialogApplyClicked(){
+                clientRegisterBridge.manageChangesDialog("Accept")
+            }
+            function onDiscardDialogClicked(){
+                clientRegisterBridge.manageChangesDialog("Discard")
+            }
+            function onRejectDialogClicked(){
+                clientRegisterBridge.manageChangesDialog("Cancel")
+            }
+
+        }
     }
 
     function getMessageText(code){

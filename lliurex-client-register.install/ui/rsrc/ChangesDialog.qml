@@ -11,6 +11,18 @@ Popup {
 
     property alias dialogMsg: dialogText.text
 
+    property bool btnAcceptVisible: true
+    property string btnAcceptText: ""
+    property string btnDiscardText: ""
+    property bool btnDiscardVisible: true
+    property string btnDiscardIcon: ""
+    property string btnCancelText: ""
+    property string btnCancelIcon: ""
+
+    signal dialogApplyClicked()
+    signal discardDialogClicked()
+    signal rejectDialogClicked()
+
     modal:true
     closePolicy:Popup.NoAutoClose
     anchors.centerIn:Overlay.overlay
@@ -61,44 +73,35 @@ Popup {
                 id:dialogApplyBtn
                 icon.name:"dialog-ok"
                 text: i18nd("lliurex-client-register","Apply")
+                visible: btnAcceptVisible
                 focus:true
                 Keys.onReturnPressed: dialogApplyBtn.clicked()
                 Keys.onEnterPressed: dialogApplyBtn.clicked()
-                onClicked:{
-                    clientRegisterBridge.manageChangesDialog("Accept")
-
-                }
-
+                onClicked:customDialog.dialogApplyClicked()
             }
 
             Button {
                 id:dialogDiscardBtn
                 display:AbstractButton.TextBesideIcon
-                icon.name:"delete"
-                text: i18nd("lliurex-client-register","Discard")
+                icon.name:btnDiscardIcon
+                text:btnDiscardText
+                visible:btnDiscardVisible
                 focus:true
                 Keys.onReturnPressed: dialogDiscardBtn.clicked()
                 Keys.onEnterPressed: dialogDiscardBtn.clicked()
-                onClicked:{
-                    clientRegisterBridge.manageChangesDialog("Discard")
-
-                }
-
+                 onClicked:customDialog.discardDialogClicked()
 
             }
 
             Button {
                 id:dialogCancelBtn
                 display:AbstractButton.TextBesideIcon
-                icon.name:"dialog-cancel"
-                text: i18nd("lliurex-client-register","Cancel")
+                icon.name:btnCancelIcon
+                text:btnCancelText 
                 focus:true
                 Keys.onReturnPressed: dialogCancelBtn.clicked()
                 Keys.onEnterPressed: dialogCancelBtn.clicked()
-                onClicked:{
-                    clientRegisterBridge.manageChangesDialog("Cancel")
-                }
-        
+                onClicked: customDialog.rejectDialogClicked()       
             }
         }
     }

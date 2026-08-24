@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 09:04+0200\n"
-"PO-Revision-Date: 2026-08-24 09:05+0200\n"
+"POT-Creation-Date: 2026-08-24 12:45+0200\n"
+"PO-Revision-Date: 2026-08-24 12:45+0200\n"
 "Last-Translator: lliurex <lliurex@gva.es>\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -22,19 +22,10 @@ msgstr "Configuració"
 msgid "Help"
 msgstr "Ajuda"
 
-#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:63
+#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:75
 #: ../lliurex-client-register.install/ui/rsrc/Settings.qml:83
 msgid "Apply"
 msgstr "Aplica"
-
-#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:78
-msgid "Discard"
-msgstr "Descarta"
-
-#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:94
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:99
-msgid "Cancel"
-msgstr "Cancel·la"
 
 #: ../lliurex-client-register.install/ui/rsrc/CustomPopup.qml:71
 msgid "Apply changes. Wait a moment..."
@@ -60,6 +51,11 @@ msgstr "Configuració del carret del portàtil"
 msgid "Laptop assigned to the cart:"
 msgstr "Portàtil assignat al carret:"
 
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:99
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:116
+msgid "Cancel"
+msgstr "Cancel·la"
+
 #: ../lliurex-client-register.install/ui/rsrc/Settings.qml:113
 msgid ""
 "The are pending changes to apply.\n"
@@ -68,11 +64,15 @@ msgstr ""
 "Hi ha canvis pendents d’aplicar.\n"
 "Voleu aplicar els canvis o descartar-los?"
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:120
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:114
+msgid "Discard"
+msgstr "Descarta"
+
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:138
 msgid "Changes applied successfully"
 msgstr "Els canvis s’han aplicat correctament"
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:122
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:140
 msgid "Error assigning laptop to cart"
 msgstr "S’ha produït un error en assignar el portàtil al carret"
 

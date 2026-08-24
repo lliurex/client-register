@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 09:04+0200\n"
+"POT-Creation-Date: 2026-08-24 12:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,18 +25,9 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:63
+#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:75
 #: ../lliurex-client-register.install/ui/rsrc/Settings.qml:83
 msgid "Apply"
-msgstr ""
-
-#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:78
-msgid "Discard"
-msgstr ""
-
-#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:94
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:99
-msgid "Cancel"
 msgstr ""
 
 #: ../lliurex-client-register.install/ui/rsrc/CustomPopup.qml:71
@@ -63,16 +54,25 @@ msgstr ""
 msgid "Laptop assigned to the cart:"
 msgstr ""
 
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:99
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:116
+msgid "Cancel"
+msgstr ""
+
 #: ../lliurex-client-register.install/ui/rsrc/Settings.qml:113
 msgid ""
 "The are pending changes to apply.\n"
 "Do you want apply the changes or discard them?"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:120
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:114
+msgid "Discard"
+msgstr ""
+
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:138
 msgid "Changes applied successfully"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:122
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:140
 msgid "Error assigning laptop to cart"
 msgstr ""
