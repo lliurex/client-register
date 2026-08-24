@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 
-from PySide2.QtCore import QObject,Signal,Slot,QThread,Property,QTimer,Qt,QModelIndex
+from PySide2.QtCore import QObject,Signal,Slot,QThread,Property,QTimer,Qt,QModelIndex,QUrl
+from PySide2.QtGui import QDesktopServices
 import os
-import threading
 import signal
 import copy
 import time
@@ -12,16 +12,19 @@ signal.signal(signal.SIGINT, signal.SIG_DFL)
 
 class GatherInfo(QThread):
 
-	def __init__(self,*args):
+	infoGathered=Signal(bool)
 
-		QThread.__init__(self)
+	def __init__(self,manager):
+
+		super().__init__()
+		self.manager=manager
 	
 	#def __init__
 		
 	def run(self,*args):
 		
-		time.sleep(1)
-		self.ret=LliurexClientRegister.n4dMan.loadConfig()
+		ret=self.manager.loadConfig()
+		self.infoGathered.emit(ret)
 
 	#def run
 
@@ -29,19 +32,21 @@ class GatherInfo(QThread):
 
 class UpdateInfo(QThread):
 
-	def __init__(self,*args):
+	infoUpdated=Signal(dict)
 
-		QThread.__init__(self)
+	def __init__(self,manager,info):
 
-		self.updateInfo=args[0]
-		self.ret=[]
+		super().__init__()
 
+		self.manager=manager
+		self.updateInfo=info
+	
 	#def __init__
 
 	def run(self,*args):
 		
-		time.sleep(1)
-		self.ret=LliurexClientRegister.n4dMan.applyChanges(self.updateInfo)
+		ret=self.manager.applyChanges(self.updateInfo)
+		self.infoUpdated.emit(ret)
 	
 	#def run
 
@@ -49,253 +54,286 @@ class UpdateInfo(QThread):
 
 class LliurexClientRegister(QObject):
 
-	n4dMan=N4dManager.N4dManager()
+	SAVE_DATA_MSG=30
+	RESTORE_DATA_MSG=31
+
+	currentStackChanged=Signal()
+	currentOptionsStackChanged=Signal()
+	showSpinnerChanged=Signal()
+	currentClientCartChanged=Signal()
+	maxNumCartChanged=Signal()
+	hasSettingsChangesChanged=Signal()
+	showSettingsMessageChanged=Signal()
+	showChangesDialogChanged=Signal()
+	showPopUpChanged=Signal()
+	closeGuiChanged=Signal()
 
 	def __init__(self,ticket=None):
 
-		QObject.__init__(self)
+		super().__init__()
+		self.n4dMan=N4dManager.N4dManager()
 		self.initBridge(ticket)
 
 	#def __init__
 
-	def initBridge(self,ticket):
-
-		self._settingsClientChanged=False
-		self._showSettingsMessage=[False,"","Success"]
-		self._showChangesDialog=False
-		self._closeGui=False
-		self._closePopUp=True
-		self._currentStack=0
-		self._currentOptionsStack=0
-		self._currentClientCart=LliurexClientRegister.n4dMan.currentClientCart
-		self._maxNumCart=LliurexClientRegister.n4dMan.maxNumCart
-		self._showSpinner=True
-		self.changeInRegistration=False
-		LliurexClientRegister.n4dMan.setServer(ticket)
-		self.gatherInfo=GatherInfo()
-		self.gatherInfo.start()
-		self.gatherInfo.finished.connect(self._loadConfig)
-
-	#def initBridge
-
-	def _loadConfig(self):		
-
-		showError=False
-
-		if self.gatherInfo.ret:
-			self.currentClientCart=copy.deepcopy(LliurexClientRegister.n4dMan.currentClientCart)
-			self.maxNumCart=LliurexClientRegister.n4dMan.maxNumCart
-			if self.maxNumCart>0:
-				self.currentStack=1
-			else:
-				showError=True
-		else:
-			shoWError=True
-
-		if showError:
-			if self.currentStack==0:
-				self.showSpinner=False
-			else:
-				self.showSettingsMessage=[True,LliurexClientRegister.n4dMan.ERROR_LOADING_CONFIGURATION,"Error"]
-
-	#def _loadConfig
-
-	def _getCurrentStack(self):
+	@Property(int,notify=currentStackChanged)
+	def currentStack(self):
 
 		return self._currentStack
 
-	#def _getCurrentStack
+	#def currentStack
 
-	def _setCurrentStack(self,currentStack):
+	@currentStack.setter
+	def currentStack(self,currentStack):
 
 		if self._currentStack!=currentStack:
 			self._currentStack=currentStack
-			self.on_currentStack.emit()
+			self.currentStackChanged.emit()
 
-	#def _setCurrentStack
+	#def currentStack
 
-	def _getCurrentOptionsStack(self):
+	@Property(int,notify=currentOptionsStackChanged)
+	def currentOptionsStack(self):
 
 		return self._currentOptionsStack
 
-	#def _getCurrentOptionsStack
+	#def currentOptionsStack
 
-	def _setCurrentOptionsStack(self,currentOptionsStack):
+	@currentOptionsStack.setter
+	def currentOptionsStack(self,currentOptionsStack):
 
 		if self._currentOptionsStack!=currentOptionsStack:
 			self._currentOptionsStack=currentOptionsStack
-			self.on_currentOptionsStack.emit()
+			self.currentOptionsStackChanged.emit()
 
-	#def _setCurrentOptionsStack
+	#def currentOptionsStack
 
-	def _getShowSpinner(self):
+	@Property(bool,notify=showSpinnerChanged)
+	def showSpinner(self):
 
 		return self._showSpinner
 
-	#def _getShowSpinner
+	#def showSpinner
 
-	def _setShowSpinner(self,showSpinner):
+	@showSpinner.setter
+	def showSpinner(self,showSpinner):
 
 		if self._showSpinner!=showSpinner:
 			self._showSpinner=showSpinner
-			self.on_showSpinner.emit()
+			self.showSpinnerChanged.emit()
 
-	#def _setShowSpinner
+	#def showSpinner
 
-	def _getCurrentClientCart(self):
+	@Property(int,notify=currentClientCartChanged)
+	def currentClientCart(self):
 
 		return self._currentClientCart
 
-	#def _getCurrentClientCart
+	#def currentClientCart
 
-	def _setCurrentClientCart(self,currentClientCart):
+	@currentClientCart.setter
+	def currentClientCart(self,currentClientCart):
 
 		if self._currentClientCart!=currentClientCart:
 			self._currentClientCart=currentClientCart
-			self.on_currentClientCart.emit()
+			self.currentClientCartChanged.emit()
 
-	#def _setCurrentClientCart
+	#def currentClientCart
 
-	def _getMaxNumCart(self):
+	@Property(int,notify=maxNumCartChanged)
+	def maxNumCart(self):
 
 		return self._maxNumCart
 
-	#def _getMaxNumCart
+	#def maxNumCart
 
-	def _setMaxNumCart(self,maxNumCart):
+	@maxNumCart.setter
+	def maxNumCart(self,maxNumCart):
 
 		if self._maxNumCart!=maxNumCart:
 			self._maxNumCart=maxNumCart
-			self.on_maxNumCart.emit()
+			self.maxNumCartChanged.emit()
 
-	#def _setCurrentClientCart
+	#def maxNumCart
 
-	def _getShowSettingsMessage(self):
+	@Property(bool,notify=hasSettingsChangesChanged)
+	def hasSettingsChanges(self):
+
+		return self._hasSettingsChanges
+
+	#def hasSettingsChanges
+
+	@hasSettingsChanges.setter
+	def hasSettingsChanges(self,hasSettingsChanges):
+
+		if self._hasSettingsChanges!=hasSettingsChanges:
+			self._hasSettingsChanges=hasSettingsChanges
+			self.hasSettingsChangesChanged.emit()
+
+	#def hasSettingsChanges
+
+	@Property('QVariant',notify=showSettingsMessageChanged)
+	def showSettingsMessage(self):
 
 		return self._showSettingsMessage
 
-	#def _getShowSettingsMessage
+	#def showSettingsMessage
 
-	def _setShowSettingsMessage(self,showSettingsMessage):
+	@showSettingsMessage.setter
+	def showSettingsMessage(self,showSettingsMessage):
 
 		if self._showSettingsMessage!=showSettingsMessage:
 			self._showSettingsMessage=showSettingsMessage
-			self.on_showSettingsMessage.emit()
+			self.showSettingsMessageChanged.emit()
 
-	#def _setShowSettingsMessage
+	#def showSettingsMessage
 
-	def _getShowChangesDialog(self):
+	@Property(bool,notify=showChangesDialogChanged)
+	def showChangesDialog(self):
 
 		return self._showChangesDialog
 
-	#def _showChangesDialog
+	#def showChangesDialog
 
-	def _setShowChangesDialog(self,showChangesDialog):
+	@showChangesDialog.setter
+	def showChangesDialog(self,showChangesDialog):
 
 		if self._showChangesDialog!=showChangesDialog:
 			self._showChangesDialog=showChangesDialog
-			self.on_showChangesDialog.emit()
+			self.showChangesDialogChanged.emit()
 
-	#def _setShowChangesDialog
+	#def showChangesDialog
 
-	def _getSettingsClientChanged(self):
+	@Property('QVariant',notify=showPopUpChanged)
+	def showPopUp(self):
 
-		return self._settingsClientChanged
+		return self._showPopUp
 
-	#def _getSettingsClientChanged
+	#def showPopUp	
 
-	def _setSettingsClientChanged(self,settingsClientChanged):
-
-		if self._settingsClientChanged!=settingsClientChanged:
-			self._settingsClientChanged=settingsClientChanged
-			self.on_settingsClientChanged.emit()
-
-	#def _setSettingsClientChanged
-
-	def _getClosePopUp(self):
-
-		return self._closePopUp
-
-	#def _getClosePopUp	
-
-	def _setClosePopUp(self,closePopUp):
+	@showPopUp.setter
+	def showPopUp(self,showPopUp):
 		
-		if self._closePopUp!=closePopUp:
-			self._closePopUp=closePopUp		
-			self.on_closePopUp.emit()
+		if self._showPopUp!=showPopUp:
+			self._showPopUp=showPopUp		
+			self.showPopUpChanged.emit()
 
-	#def _setClosePopUp	
+	#def showPopUp
 
-	def _getCloseGui(self):
+	@Property(bool,notify=closeGuiChanged)
+	def closeGui(self):
 
 		return self._closeGui
 
-	#def _getCloseGui	
+	#def closeGui	
 
-	def _setCloseGui(self,closeGui):
+	@closeGui.setter
+	def closeGui(self,closeGui):
 		
 		if self._closeGui!=closeGui:
 			self._closeGui=closeGui		
-			self.on_closeGui.emit()
+			self.closeGuiChanged.emit()
 
-	#def _setCloseGui
+	#def closeGui
+
+	def initBridge(self,ticket):
+
+		self._hasSettingsChanges=False
+		self._showSettingsMessage={"show":False,"msgCode":"","type":""}
+		self._showChangesDialog=False
+		self._closeGui=False
+		self._showPopUp={"show":False,"msgCode":""}
+		self._currentStack=0
+		self._currentOptionsStack=0
+		self._currentClientCart=self.n4dMan.currentClientCart
+		self._maxNumCart=self.n4dMan.maxNumCart
+		self._showSpinner=True
+		self.changeInRegistration=False
+		self.n4dMan.setServer(ticket)
+		self.gatherInfoT=GatherInfo(self.n4dMan)
+		self.gatherInfoT.start()
+		self.gatherInfoT.infoGathered.connect(self._loadConfig)
+		self.gatherInfoT.finished.connect(self.gatherInfoT.deleteLater)
+
+	#def initBridge
+
+	@Slot(bool)
+	def _loadConfig(self,ret):		
+
+		if not ret or self._maxNumCart==0:
+			if self.currentStack==0:
+				self.showSpinner=False
+			else:
+				self.showSettingsMessage={"show":True,"msgCode":self.n4dMan.ERROR_LOADING_CONFIGURATION,"type":self.n4dMan.KIRIGAMI_MSG_ERROR}
+
+			return 
+		
+		self._loadVars()
+
+	#def _loadConfig
+
+	def _loadVars(self):
+
+		self.currentClientCart=self.n4dMan.currentClientCart
+		self.currentStack=1
+			
+	#def _loadVars
 
 	@Slot(int)
 	def updateCart(self,value):
 
-		self.showSettingsMessage=[False,"","Success"]
+		self.showSettingsMessage={"show":False,"msgCode":"","type":""}
 
 		if value!=self.currentClientCart:
 			self.currentClientCart=int(value)
 		
-		if self.currentClientCart!=LliurexClientRegister.n4dMan.currentClientCart:
-			self.settingsClientChanged=True
-		else:
-			self.settingsClientChanged=False
+		self.hasSettingsChanges=(self.currentClientCart!=self.n4dMan.currentClientCart)
 
-	#def manageRegisterOptions
+	#def updateCart
 	
 	@Slot()
 	def applyChanges(self):
 
-		self.showSettingsMessage=[False,"","Success"]
-		self.closePopUp=False
+		self.showSettingsMessage={"show":False,"msgCode":"","type":""}
+		self.showPopUp={"show":True,"msgCode":LliurexClientRegister.SAVE_DATA_MSG}
 		self.showChangesDialog=False
-		self.updateInfoT=UpdateInfo(self.currentClientCart+1)
+		self.updateInfoT=UpdateInfo(self.n4dMan,self.currentClientCart+1)
 		self.updateInfoT.start()
-		self.updateInfoT.finished.connect(self._updateInfoRet)
+		self.updateInfoT.infoUpdated.connect(self._updateInfoRet)
+		self.updateInfoT.finished.connect(self.updateInfoT.deleteLater)
 
 	#def applyChanges	
 
-	def _updateInfoRet(self):
+	@Slot(dict)
+	def _updateInfoRet(self,ret):
 
-		if self.updateInfoT.ret[0]:
+		if ret.get("status"):
 			self._initForm()
-			self.showSettingsMessage=[True,self.updateInfoT.ret[1],"Success"]
 			self.closeGui=True
 		else:
-			self.showSettingsMessage=[True,self.updateInfoT.ret[1],"Error"]
-			self.closePopUp=True
 			self.closeGui=False
+
+		self.showPopUp={"show":False,"msgCode":""}
+		self.showSettingsMessage={"show":True,"msgCode":ret.get("code"),"type":ret.get("type")}
 
 	#def _updateInfoRet
 
 	@Slot()
 	def cancelChanges(self):
 
-		self.closePopUp=False
+		self.showPopUp={"show":True,"msgCode":LliurexClientRegister.RESTORE_DATA_MSG}
 		self.showChangesDialog=False
-		self.showSettingsMessage=[False,"","Success"]
+		self.showSettingsMessage={"show":False,"msgCode":"","type":""}
 		self._initForm()
 
 	#def cancelChanges
 
 	def _initForm(self):
 
-		self._loadConfig()
+		self._loadVars()
 		self.changeInRegistration=False
-		self.settingsClientChanged=False
-		self.closePopUp=True
+		self.hasSettingsChanges=False
+		self.showPopUp={"show":False,"msgCode":""}
 		self.closeGui=True
 
 	#def _initForm
@@ -324,61 +362,20 @@ class LliurexClientRegister(QObject):
 	@Slot()
 	def openHelp(self):
 		
-		self.helpCmd='xdg-open https://wiki.edu.gva.es/lliurex/tiki-index.php?page=Configuración-de-los-equipos-del-aula-móvil'
-		
-		self.openHelpT=threading.Thread(target=self._openHelpRet)
-		self.openHelpT.daemon=True
-		self.openHelpT.start()
+		helpUrl='https://wiki.edu.gva.es/lliurex/tiki-index.php?page=Configuración-de-los-equipos-del-aula-móvil'
+		QDesktopServices.openUrl(QUrl(helpUrl))
 
 	#def openHelp
-
-	def _openHelpRet(self):
-
-		os.system(self.helpCmd)
-
-	#def _openHelpRet
 
 	@Slot()
 	def closeApplication(self):
 
 		self.closeGui=False
-		if self.settingsClientChanged:
+		if self.hasSettingsChanges:
 			self.showChangesDialog=True
 		else:
 			self.closeGui=True
 
 	#def closeApplication
 	
-	on_currentStack=Signal()
-	currentStack=Property(int,_getCurrentStack,_setCurrentStack, notify=on_currentStack)
-	
-	on_currentOptionsStack=Signal()
-	currentOptionsStack=Property(int,_getCurrentOptionsStack,_setCurrentOptionsStack, notify=on_currentOptionsStack)
-
-	on_showSpinner=Signal()
-	showSpinner=Property(bool,_getShowSpinner,_setShowSpinner,notify=on_showSpinner)
-	
-	on_currentClientCart=Signal()
-	currentClientCart=Property(int,_getCurrentClientCart,_setCurrentClientCart, notify=on_currentClientCart)
-
-	on_maxNumCart=Signal()
-	maxNumCart=Property(int,_getMaxNumCart,_setMaxNumCart,notify=on_maxNumCart)
-
-	on_settingsClientChanged=Signal()
-	settingsClientChanged=Property(bool,_getSettingsClientChanged,_setSettingsClientChanged, notify=on_settingsClientChanged)
-
-	on_showSettingsMessage=Signal()
-	showSettingsMessage=Property('QVariantList',_getShowSettingsMessage,_setShowSettingsMessage,notify=on_showSettingsMessage)
-
-	on_showChangesDialog=Signal()
-	showChangesDialog=Property(bool,_getShowChangesDialog,_setShowChangesDialog,notify=on_showChangesDialog)
-
-	on_closePopUp=Signal()
-	closePopUp=Property(bool,_getClosePopUp,_setClosePopUp, notify=on_closePopUp)
-
-	on_closeGui=Signal()
-	closeGui=Property(bool,_getCloseGui,_setCloseGui, notify=on_closeGui)
-
-
 #class LliurexClientRegister
-
