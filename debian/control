@@ -23,7 +23,7 @@ Description: Plugin to manage configuration of laptop cart
 
 Package: lliurex-client-register-cli
 Architecture: amd64
-Depends: ${shlibs:Depends},python3,n4d-lliurex-client-register,python3-n4d-client, python3-clint
+Depends: ${shlibs:Depends},python3,n4d-lliurex-client-register,python3-n4d-client
 Description: CLI to manage cart assigned to the laptop
  This package provides a cli to manage the cart assigned to laptop
 
