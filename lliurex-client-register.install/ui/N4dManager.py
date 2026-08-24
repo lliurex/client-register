@@ -15,6 +15,11 @@ class N4dManager:
 	APPLY_CHANGES_SUCCESSFUL=10
 	CHANGE_REGISTRATION_ERROR=-10
 
+	KIRIGAMI_MSG_OK=0
+	KIRIGAMI_MSG_ERROR=1
+	KIRIGAMI_MSG_WARNING=2
+	KIRIGAMI_MSG_INFO=3
+
 	def __init__(self):
 
 		self.debug=False
@@ -32,7 +37,7 @@ class N4dManager:
 		self.client=n4d.client.Client(ticket=tk,timeout=60)
 
 		self.writeLog("Init session in lliurex-client-register GUI")
-		self.writeLog("User login in GUI: %s"%self.currentUser)
+		self.writeLog(f"User login in GUI: {self.currentUser}")
 
 	#def setServer
 
@@ -43,7 +48,7 @@ class N4dManager:
 		pout=p.communicate()[0].decode().strip()
 		if pout!='':
 			self.maxNumCart=int(pout)-1
-		self.writeLog("- Maximum num of cars: %s"%str(self.maxNumCart))
+		self.writeLog(f"- Maximum num of cars: {self.maxNumCart}")
 
 	
 	#def _getCartsValues
@@ -51,42 +56,46 @@ class N4dManager:
 	def loadConfig(self,step="Initial"):
 
 		try:
-			self.writeLog("Client-Register. %s configuration:"%step)
+			self.writeLog(f"Client-Register. {step} configuration:")
 			ret=self.client.ClientRegisterManager.get_current_cart()
 
-			if ret['status']==0:
-				if ret["return"]!="":
-					self.currentClientCart=int(ret["return"])-1
-				else:
-					self.currentClientCart=""
-				
-				self.writeLog("- Current cart assigned: %s"%self.currentClientCart)
-				return True
-			else:
-				self.writeLog("- Error loading configuration: %s"%str(ret))
+			if not isinstance(ret,dict) or ret.get('status')!=0:
+				self.writeLog(f"- Error loading configuration: {ret}")
 				return False
+	
+			cartValue=ret.get('return')
+
+			if cartValue in (None,""):
+				self.currentClientCart=1
+			else:
+				self.currentClientCart=int(cartValue)-1
+
+			self.writeLog(f"- Current cart assigned: {self.currentClientCart}")
+			return True
 
 		except Exception as e:
-			self.writeLog("- Error loading configuration: %s"%str(e))
+			self.writeLog(f"- Error loading configuration: {e}")
 			return False
 
 	#def loadConfig
 
 	def applyChanges(self,cart):
 
+		logPrefix="Changes in client-register"
+
 		try:
-			self.writeLog("Changes in client-register. Changed cart to: %s"%cart)
+			self.writeLog(f"{logPrefix}. Changed cart to: {cart}")
 			ret=self.client.ClientRegisterManager.set_cart(cart)
-			if ret[0]:
-				result=[True,N4dManager.APPLY_CHANGES_SUCCESSFUL]
-				self.writeLog("Changes in client-register. Result successfull")
+			if ret.get("status"):
+				result={"status":True,"code":N4dManager.APPLY_CHANGES_SUCCESSFUL,"type":N4dManager.KIRIGAMI_MSG_OK}
+				self.writeLog(f"{logPrefix}. Result successfull")
 				self.loadConfig('End')
 			else:
-				self.writeLog("Changes in client-register. Error: %s"%ret[1])
-				result=[False,N4dManager.CHANGE_REGISTRATION_ERROR]
+				self.writeLog(f"{logPrefix}. Error: {ret.get('msg')}")
+				result={"status":False,"code":N4dManager.CHANGE_REGISTRATION_ERROR,"type":N4dManager.KIRIGAMI_MSG_ERROR}
 		except Exception as e:
-			self.writeLog("Changes in client-register. Error: %s"%str(e))
-			result=[False,N4dManager.CHANGE_REGISTRATION_ERROR]
+			self.writeLog(f"{logPrefix}. Error: {e}")
+			result={"status":False,"code":N4dManager.CHANGE_REGISTRATION_ERROR,"type":N4dManager.KIRIGAMI_MSG_ERROR}
  
 		return result
 

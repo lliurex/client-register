@@ -1,27 +1,9 @@
 #! /usr/bin/python3
 import sys
 import os
-
-from clint import arguments
-from clint.textui import puts, indent
+import argparse
 
 from clientregistercli import ClientRegisterCliManager
-
-def usage():
-	puts("Usage")
-	with indent(4):
-		puts("lliurex-client-register-cli [FLAGS...] ACTION")
-		puts("Actions")
-		with indent(4):	
-			puts("currentconfig: Shows information about current cart assigned")
-			puts("setcart 1|...|14: Assign the laptop to the indicated cart. The cart must be between 1 and 14")
-		puts("Flags")
-		with indent(4):
-			puts("-h --help : Show help")
-			puts("-u --unattended: Run the actions without prompting for user confirmation")
-	sys.exit(1)
-
-#def usage	
 		
 if __name__ == '__main__':
 
@@ -29,30 +11,68 @@ if __name__ == '__main__':
 		print("   [CLIENT-REGISTER]: You need be root!")
 		sys.exit(1)
 
-	args = arguments.Args().copy
-	mode=False
-	debug=False
-
-	if args.contains(["-h","--help"]) or len(args.all) == 0 :
-		usage()		
-	if args.contains(["-u","--unattended"]):
-		mode=True
-		index = args.first(["-u","--unattended"])
-		args.pop(index)
-
-	action = args.pop(0)
+	parser = argparse.ArgumentParser(add_help=False)
+	parent_parser=argparse.ArgumentParser(add_help=False)
 	
-	if action=="setcart":
-		if len(args)>0:
-			newCart=args.all[0]
-		else:
-			usage()
+	def custom_print_help():
+		help_text = (
+			"Usage:\n"
+			"    lliurex-client-register-cli [FLAGS...] ACTION\n\n"
+			"Actions:\n"
+			"    currentconfig:         Shows information about current cart assigned\n"
+			"    setcart                1|...|14: Assign the laptop to the indicated cart. The cart must be between 1 and 14\n\n"
+			"Flags:\n"
+			"    -h, --help             Show help\n"
+			"    -u, --unattended       Run the actions without prompting for user confirmation"
+		)
 	
-	cr=ClientRegisterCliManager(mode)
+		print(help_text)
 	
-	if action == "currentconfig":
+	parser.print_help = custom_print_help
+	
+	def custom_error(message):
+		print(f"Error: {message}\n", file=sys.stderr)
+		parser.print_help()
+		sys.exit(2)
+		
+	parser.error = custom_error
+	
+	class HelpAction(argparse.Action):
+		def __call__(self, parser, namespace, values, option_string=None):
+			parser.print_help()
+			sys.exit(0)
+			
+	parser.add_argument("-h", "--help", action=HelpAction, nargs=0)
+	parent_parser.add_argument("-u", "--unattended", action="store_true",dest="unattended",default=argparse.SUPPRESS)
+	parser.add_argument("-u", "--unattended", action="store_true",dest="unattended")
+	
+	VALID_ACTIONS = ["currentconfig", "setcart"]
+	
+	user_args = [arg for arg in sys.argv[1:] if arg not in ["-h", "--help", "-u", "--unattended"]]
+	
+	if user_args:
+		potential_action = user_args[0]
+		if potential_action not in VALID_ACTIONS:
+			print(f"Error: Invalid action or unknown parameter: '{potential_action}'\n", file=sys.stderr)
+			parser.print_help()
+			sys.exit(2)
+			
+	subparsers = parser.add_subparsers(dest="action", required=True)
+	subparsers.add_parser("currentconfig", parents=[parent_parser])
+	
+	parser_set = subparsers.add_parser("setcart", parents=[parent_parser])
+	parser_set.add_argument("cart_number", type=int, choices=range(1,15))
+	
+	try:
+		args = parser.parse_args()
+	except argparse.ArgumentError:
+		parser.print_help()
+		sys.exit(1)
+		
+	cr=ClientRegisterCliManager(args.unattended)
+	
+	if args.action=="currentconfig":
 		sys.exit(cr.showCurrentConfig())
-	elif action=="setcart":
-		sys.exit(cr.setCart(newCart))
-	else:
-		usage()		
+	elif args.action=="setcart":
+		sys.exit(cr.setCart(args.cart_number))
+	
