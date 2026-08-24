@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-27 10:27+0100\n"
+"POT-Creation-Date: 2026-08-24 12:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,62 +17,62 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../lliurex-client-register.install/ui/rsrc/ApplicationOptions.qml:27
+#: ../lliurex-client-register.install/ui/rsrc/ApplicationOptions.qml:24
 msgid "Configuration"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/ApplicationOptions.qml:39
+#: ../lliurex-client-register.install/ui/rsrc/ApplicationOptions.qml:32
 msgid "Help"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:11
-msgid "Laptop cart configuration"
-msgstr ""
-
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:43
-msgid "Laptop assigned to the cart:"
-msgstr ""
-
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:84
-#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:69
+#: ../lliurex-client-register.install/ui/rsrc/ChangesDialog.qml:75
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:83
 msgid "Apply"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:102
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:123
+#: ../lliurex-client-register.install/ui/rsrc/CustomPopup.qml:71
+msgid "Apply changes. Wait a moment..."
+msgstr ""
+
+#: ../lliurex-client-register.install/ui/rsrc/CustomPopup.qml:73
+msgid "Restoring previous values. Wait a moment..."
+msgstr ""
+
+#: ../lliurex-client-register.install/ui/rsrc/Loading.qml:62
+msgid "Error loading configuration"
+msgstr ""
+
+#: ../lliurex-client-register.install/ui/rsrc/Loading.qml:69
+msgid "Loading. Wait a moment..."
+msgstr ""
+
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:23
+msgid "Laptop cart configuration"
+msgstr ""
+
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:41
+msgid "Laptop assigned to the cart:"
+msgstr ""
+
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:99
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:116
 msgid "Cancel"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:118
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:113
 msgid ""
 "The are pending changes to apply.\n"
 "Do you want apply the changes or discard them?"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:120
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:114
 msgid "Discard"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:175
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:138
 msgid "Changes applied successfully"
 msgstr ""
 
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:178
+#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:140
 msgid "Error assigning laptop to cart"
-msgstr ""
-
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:205
-msgid "Apply changes. Wait a moment..."
-msgstr ""
-
-#: ../lliurex-client-register.install/ui/rsrc/Settings.qml:217
-msgid "Restoring previous values. Wait a moment..."
-msgstr ""
-
-#: ../lliurex-client-register.install/ui/rsrc/Loading.qml:42
-msgid "Loading. Wait a moment..."
-msgstr ""
-
-#: ../lliurex-client-register.install/ui/rsrc/Loading.qml:52
-msgid "Error loading configuration"
 msgstr ""

@@ -38,7 +38,7 @@ class ClientRegisterManager:
 
 		update_var=False
 		msg_error=""
-		result=[False,msg_error]
+		result={"status":False,"msgError":""}
 		previous_cart=self.current_cart
 
 		try:
@@ -54,7 +54,7 @@ class ClientRegisterManager:
 		if update_var:
 			ret=self.core.set_variable("CONTROLLED_CLASSROOM",int(new_cart))
 
-			if ret["status"]==0:
+			if ret.get("status")==0:
 				cmd="natfree-tie update"
 				p=subprocess.Popen(cmd,shell=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
 				pout,perror=p.communicate()
@@ -64,14 +64,14 @@ class ClientRegisterManager:
 					os.system(cmd)
 					cmd="systemctl start pre-sync-on-server-ready"
 					os.system(cmd)
-					result=[True,ret]
+					result={"status":True,"msgError":ret}
 				else:
 					self.core.set_variable("CONTROLLED_CLASSROOM",previous_cart)
-					result=[False,perror.decode()]
+					result={"status":False,"msgError":perror.decode()}
 			else:
-				result=[False,ret]
+				result={"status":False,"msgError":ret}
 		else:
-			result=[False,msg_error]
+			result={"status":False,"msgError":msg_error}
 			
 		return n4d.responses.build_successful_call_response(result)
 
