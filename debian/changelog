@@ -1,3 +1,9 @@
+client-register (1.0.16-lliurex23) jammy; urgency=medium
+
+  * Fixed depends in control
+  
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Mon, 24 Aug 2026 12:59:01 +0200
+
 client-register (1.0.15-lliurex23) jammy; urgency=medium
 
   * Refactorized code to improve perfomance and facilitate future maintenance
