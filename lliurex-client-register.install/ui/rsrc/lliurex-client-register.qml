@@ -53,7 +53,7 @@ ApplicationWindow {
         anchors.fill: parent
 
         Rectangle{
-            color: "#23262f"
+            color: "transparent"
             Layout.fillWidth: true
             Layout.preferredHeight: 120
 
