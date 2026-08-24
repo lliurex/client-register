@@ -193,7 +193,7 @@ class LliurexClientRegister(QObject):
 
 		return self._showChangesDialog
 
-	#def _showChangesDialog
+	#def showChangesDialog
 
 	@showChangesDialog.setter
 	def showChangesDialog(self,showChangesDialog):
@@ -289,7 +289,7 @@ class LliurexClientRegister(QObject):
 		
 		self.hasSettingsChanges=(self.currentClientCart!=self.n4dMan.currentClientCart)
 
-	#def manageRegisterOptions
+	#def updateCart
 	
 	@Slot()
 	def applyChanges(self):

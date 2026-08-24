@@ -40,12 +40,12 @@ Rectangle{
                 id:registrationText
                 text:i18nd("lliurex-client-register","Laptop assigned to the cart:")
                 font.pointSize:10
-                Layout.bottomMargin:10
-                Layout.alignment:Qt.AlignVCenter|Qt.AlignRight
+                Layout.alignment:Qt.AlignVCenter
             }
 
             ComboBox{
                 id:cartsValues
+                Layout.preferredWidth:80
                 currentIndex:clientRegisterBridge.currentClientCart
                 model:clientRegisterBridge.maxNumCart
                 delegate:ItemDelegate{
@@ -53,7 +53,7 @@ Rectangle{
                     text:index+1
                 }
                 displayText:currentIndex+1
-                Layout.alignment:Qt.AlignLeft|Qt.AlignVCenter
+                Layout.alignment:Qt.AlignVCenter
                 onActivated:{
                     clientRegisterBridge.updateCart(cartsValues.currentIndex)
                 }
